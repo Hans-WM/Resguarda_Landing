@@ -6,14 +6,15 @@
     <title>Resguarda | ¿Qué pasó con tu celular?</title>
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&display=swap">
     <link rel="stylesheet" href="../css/styles.css">
+    
 </head>
 <body>
-    <!-- HU-021: aviso de modo prestado en todas las pantallas del recorrido -->
+    
     <div class="barra-prestado">
         <p><strong>Modo prestado activo</strong> · No guardamos información en este equipo</p>
     </div>
 
-    <!-- HU-020: aviso de privacidad antes de empezar -->
+    
     <div class="modal" id="modal-aviso">
         <section class="modal-caja" aria-labelledby="titulo-aviso">
             <img src="../assets/icons/icono_escudo.png" alt="" width="47" height="47">
@@ -80,6 +81,14 @@
                         <span class="opcion-titulo">Lo perdí</span>
                         <span class="opcion-texto">Te ayudaré a buscarlo y proteger tus accesos.</span>
                     </label>
+
+                    <!-- CAMBIO HU-010 (CA03): opción "No lo sé" que activa el bloqueo preventivo -->
+                    <label class="opcion">
+                        <input type="radio" name="situacion" value="nose">
+                        <img src="../assets/icons/icono_persona.png" alt="" width="28" height="28">
+                        <span class="opcion-titulo">No lo sé</span>
+                        <span class="opcion-texto">Activaré un bloqueo preventivo y podrás confirmar después.</span>
+                    </label>
                 </fieldset>
 
                 <div class="aviso-info aviso-verde">
@@ -108,6 +117,8 @@
             <p class="aviso">Una guía de emergencia. Resguarda no reemplaza a bancos, operadores ni a la PNP.</p>
             <p class="seguro">Conexión cifrada</p>
         </div>
+        
+        <p class="legal-prestador">El propietario de este equipo facilita este acceso como canal de apoyo y no asume responsabilidad sobre la titularidad de los trámites.</p>
     </footer>
 
     <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.4.1/jquery.min.js"></script>

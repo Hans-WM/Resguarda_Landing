@@ -6,9 +6,10 @@
     <title>Resguarda | Tu plan de emergencia</title>
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&display=swap">
     <link rel="stylesheet" href="../css/styles.css">
+    
 </head>
 <body>
-    <!-- HU-021: modo prestado; HU-023: salir y borrar rastro siempre visible -->
+    
     <div class="barra-prestado">
         <p><strong>Modo prestado activo</strong> · No guardamos información en este equipo</p>
         <button class="btn-texto-claro" type="button" onclick="abrirSalir()">Salir y borrar rastro</button>
@@ -20,7 +21,7 @@
                 <img src="../assets/icons/icono1.png" alt="" width="42" height="42">
                 <span>Resguarda</span>
             </a>
-            <!-- HU-025: tiempo restante -->
+            
             <span class="etiqueta-tiempo" id="tiempo">~8 min restantes</span>
             <button id="boton-menu" class="hamburguesa" type="button"
                     aria-controls="navegacion" aria-expanded="false">
@@ -29,7 +30,7 @@
             </button>
             <nav id="navegacion" class="navegacion" aria-label="Navegación principal">
                 <ul class="menu">
-                    <!-- HU-035: indicador de conexión cifrada -->
+                    
                     <li><span class="etiqueta-segura">Conexión cifrada</span></li>
                     <li><a href="informacion.html" target="_blank">Ayuda</a></li>
                 </ul>
@@ -37,7 +38,7 @@
         </div>
     </header>
 
-    <!-- HU-023: confirmación antes de borrar -->
+    
     <div class="modal oculto" id="modal-salir">
         <section class="modal-caja" aria-labelledby="titulo-salir">
             <h2 id="titulo-salir">¿Terminar y borrar la sesión?</h2>
@@ -47,9 +48,18 @@
         </section>
     </div>
 
+    
+    <div class="modal oculto" id="modal-inactividad" role="alertdialog" aria-modal="true" aria-labelledby="titulo-inactividad">
+        <section class="modal-caja">
+            <h2 id="titulo-inactividad">¿Sigues ahí?</h2>
+            <p class="descripcion">Por tu seguridad, borraremos la sesión en <strong id="cuenta-regresiva">30</strong> segundos.</p>
+            <button class="btn_azul btn-ancho" type="button" id="boton-seguir">Seguir usando</button>
+        </section>
+    </div>
+
     <main class="contenedor plan-grid" id="flujo">
 
-        <!-- HU-001: panel lateral con el progreso del plan -->
+        
         <aside class="lateral">
             <h2 class="lateral-titulo">Tu plan de emergencia</h2>
             <div class="progreso"><div class="progreso-barra" id="barra-progreso"></div></div>
@@ -70,15 +80,20 @@
         </aside>
 
         <div>
-            <!--Ruta de acción-->
+            
             <section class="panel-ruta vista" id="vista-plan">
                 <p class="riesgo-texto">Tu ruta de acción</p>
                 <h1>Vamos a protegerte en este orden</h1>
                 <p class="descripcion">Empieza por el mayor riesgo. Puedes volver a este plan en cualquier momento.</p>
 
-                <!-- Solo aparece si eligió "Lo perdí" (HU-010) -->
+                
                 <div class="aviso-info aviso-ambar oculto" id="bloque-perdida">
                     <p><strong>Antes de bloquear, búscalo.</strong> Llama a tu número desde este celular y revisa si alguien lo encontró. Si no aparece, sigue con el plan: en el paso 2 puedes ubicarlo con Google o Apple.</p>
+                </div>
+
+                
+                <div class="aviso-info aviso-ambar oculto" id="bloque-nose">
+                    <p><strong>Bloqueo preventivo.</strong> Como no sabes si lo perdiste o te lo sacaron, empieza por bloquear tarjetas y línea (pasos 1 y 2) y confirma el tipo de incidente antes de presentar la denuncia (paso 3).</p>
                 </div>
 
                 <button class="paso paso-boton" type="button" onclick="abrirPaso(1)">
@@ -125,18 +140,64 @@
                     <p><strong>No necesitas recordar todas tus claves.</strong> Te llevamos a los canales oficiales y te decimos qué información tener a mano.</p>
                 </div>
 
+                
+                <div class="ayuda-inmediata">
+                    <h2 class="subtitulo-form">Ayuda inmediata</h2>
+                    <div class="acciones">
+                        <a class="rojoB" href="tel:105">Policía 105</a>
+                        <a class="btn-borde" href="tel:116">Bomberos 116</a>
+                    </div>
+                    <form class="formulario" id="form-aviso" autocomplete="off">
+                        <label for="aviso-numero">Avisar a una persona de confianza por SMS</label>
+                        <input class="campo" type="tel" id="aviso-numero" inputmode="numeric" autocomplete="off" placeholder="Ej. 987654321">
+                        <p class="mensaje-error oculto" id="error-aviso">Ingresa un número válido de 9 dígitos.</p>
+                        <button class="btn-borde" type="submit">Avisar por SMS</button>
+                        <p class="nota">No se comparte tu ubicación ni se guarda el número.</p>
+                    </form>
+                </div>
+
                 <a class="enlace-flecha" href="emergencia.html">Cambiar lo que pasó</a>
             </section>
 
-            <!-- PASO7-->
+            
             <section class="panel-ruta vista oculto" id="vista-paso1">
                 <p class="riesgo-texto">Paso 1 de 3 · Riesgo más alto</p>
                 <h1>Bloquea tus tarjetas y billeteras</h1>
                 <p class="descripcion">Llama solo a las entidades que usas. Nunca compartas claves, códigos SMS ni CVV.</p>
 
+                
+                <details class="detalle" open>
+                    <summary>Antes de llamar al banco (léelo en 20 segundos)</summary>
+
+                    <div class="aviso-info aviso-ambar">
+                        <p><strong>Si llamas desde otro número,</strong> avisa al inicio que usas un equipo prestado. El banco puede pedirte verificaciones adicionales. Si un familiar te ayuda, el banco puede validar directamente al titular. Si no logras validarte por teléfono, acude a una agencia o usa un canal digital oficial.</p>
+                    </div>
+
+                    
+                    <fieldset class="checklist">
+                        <legend>Ten a la mano estos datos</legend>
+                        <p class="nota">Sin tu celular no recibirás códigos de verificación: el banco te hará preguntas de seguridad. No guardamos estos datos.</p>
+                        <label class="check-linea"><input type="checkbox"> Mi DNI</label>
+                        <label class="check-linea"><input type="checkbox"> Mis datos personales (nombre, dirección, fecha de nacimiento)</label>
+                        <label class="check-linea"><input type="checkbox"> Datos de mis productos (últimos movimientos, tipo de tarjeta)</label>
+                    </fieldset>
+
+                    
+                    <fieldset class="checklist">
+                        <legend>Marca los productos que usas</legend>
+                        <p class="nota">No te limites a la tarjeta física: bloquea también la banca móvil y Yape.</p>
+                        <label class="check-linea"><input type="checkbox"> Lo uso: tarjeta de débito</label>
+                        <label class="check-linea"><input type="checkbox"> Lo uso: tarjeta de crédito</label>
+                        <label class="check-linea"><input type="checkbox"> Lo uso: banca móvil</label>
+                        <label class="check-linea"><input type="checkbox"> Lo uso: banca por internet</label>
+                        <label class="check-linea"><input type="checkbox"> Lo uso: Yape</label>
+                    </fieldset>
+                    <p class="nota">Resguarda nunca te pide claves, PIN ni respuestas de seguridad.</p>
+                </details>
+
                 <p class="contador" id="contador-entidades">0 de 3 entidades resueltas</p>
 
-                <!-- La lista se dibuja con JavaScript -->
+                
                 <ul class="entidades" id="lista-entidades"></ul>
 
                 <details class="detalle">
@@ -161,7 +222,7 @@
                 </div>
             </section>
 
-            <!--  PASO 2  -->
+            
             <section class="panel-ruta vista oculto" id="vista-paso2">
                 <p class="riesgo-texto">Paso 2 de 3 · Riesgo alto</p>
                 <h1>Protege tu línea y tu equipo</h1>
@@ -194,7 +255,7 @@
                     <p><strong>No vayas solo a recuperar el equipo.</strong> Si puedes ubicarlo, comparte la información con la policía. Borrarlo de forma remota puede impedir que sigas rastreándolo.</p>
                 </div>
 
-                <!-- Los servicios de Google y Apple usan la sesión abierta del navegador -->
+                
                 <div class="aviso-info aviso-ambar">
                     <p><strong>Usa tu propia cuenta.</strong> Abre el enlace en una ventana de incógnito e inicia sesión con tu cuenta de Google o Apple, no con la del dueño de este celular. Al terminar, cierra la sesión.</p>
                 </div>
@@ -216,25 +277,49 @@
                 </div>
             </section>
 
-            <!-- PASO 3 · -->
+            
             <section class="panel-ruta vista oculto" id="vista-paso3">
                 <p class="riesgo-texto">Paso 3 de 3 · Paso final</p>
                 <h1>Deja constancia de lo ocurrido</h1>
                 <p class="descripcion">Reúne la información y usa el canal oficial de la Policía Nacional del Perú.</p>
 
                 <div class="denuncia-grid">
+                    
                     <form class="formulario datos-denuncia" id="form-denuncia" autocomplete="off">
                         <h2 class="subtitulo-form">Datos listos para tu denuncia</h2>
-                        <p class="nota">Completa los datos que recuerdes. El IMEI es útil, pero no obligatorio.</p>
+                        <p class="nota">Completa los datos que recuerdes. Si no recuerdas alguno, déjalo vacío. El IMEI es útil, pero no obligatorio.</p>
 
                         <label for="den-fecha">Fecha y hora</label>
                         <input class="campo" type="text" id="den-fecha" autocomplete="off">
+                        <label class="check-linea"><input type="checkbox" id="den-hora-no"> No recuerdo la hora exacta</label>
 
-                        <label for="den-lugar">Lugar del incidente</label>
-                        <input class="campo" type="text" id="den-lugar" autocomplete="off" placeholder="Distrito y referencia">
+                        <label for="den-lugar">Dirección o cruce de calles y distrito</label>
+                        <input class="campo" type="text" id="den-lugar" autocomplete="off" placeholder="Ej. Av. Lima con Jr. Cusco, Chorrillos">
 
-                        <label for="den-equipo">Datos del equipo</label>
-                        <input class="campo" type="text" id="den-equipo" autocomplete="off" placeholder="Modelo e IMEI (si lo recuerdas)">
+                        <label for="den-referencias">Referencias cercanas (comercios, paraderos, parques)</label>
+                        <input class="campo" type="text" id="den-referencias" autocomplete="off" placeholder="Ej. frente a la farmacia">
+
+                        <label for="den-destino">¿Hacia dónde se fue el agresor? (opcional)</label>
+                        <input class="campo" type="text" id="den-destino" autocomplete="off">
+
+                        <label for="den-agresor">Descripción del agresor (opcional)</label>
+                        <textarea class="campo" id="den-agresor" rows="3" autocomplete="off" placeholder="Ropa, estatura, rasgos"></textarea>
+
+                        <label for="den-contenido">Qué había en el celular (aplicaciones y cuentas)</label>
+                        <input class="campo" type="text" id="den-contenido" autocomplete="off" placeholder="Ej. Yape, banca móvil, correo">
+
+                        <label for="den-marca">Marca del equipo</label>
+                        <input class="campo" type="text" id="den-marca" autocomplete="off" placeholder="Ej. Samsung">
+
+                        <label for="den-modelo">Modelo del equipo</label>
+                        <input class="campo" type="text" id="den-modelo" autocomplete="off" placeholder="Ej. Galaxy A54">
+
+                        <label for="den-imei">IMEI (opcional)</label>
+                        <input class="campo" type="text" id="den-imei" inputmode="numeric" autocomplete="off">
+                        <p class="nota">Si no lo sabes, búscalo en la caja del equipo, en la boleta de compra o en tu cuenta de Google o Apple. También puedes pedirlo a tu operador con tu línea y DNI. La denuncia se recibe igual con marca y modelo.</p>
+
+                        <label for="den-linea">Número de línea</label>
+                        <input class="campo" type="tel" id="den-linea" autocomplete="off" placeholder="Ej. 987654321">
                     </form>
 
                     <div class="tarjeta-oscura">
@@ -246,6 +331,33 @@
                     </div>
                 </div>
 
+                
+                <div class="acciones">
+                    <button class="btn_azul" type="button" id="boton-resumen">Generar resumen para la denuncia</button>
+                </div>
+                <div class="bloque-resumen oculto" id="bloque-resumen">
+                    <label class="campo-titulo" for="resumen-denuncia">Resumen listo para mostrar en la comisaría</label>
+                    <textarea class="campo" id="resumen-denuncia" rows="14" readonly></textarea>
+                    <div class="acciones">
+                        <button class="btn-borde" type="button" id="boton-copiar">Copiar resumen</button>
+                    </div>
+                    <p class="mensaje-ok oculto" id="ok-copiar" role="status">Resumen copiado.</p>
+                </div>
+
+                
+                <fieldset class="checklist" id="check-denuncia">
+                    <legend>Datos que luego te pedirán bancos, operadoras y seguros</legend>
+                    <p class="nota">Una denuncia grabada no se corrige, solo se amplía. Revisa esta lista antes de presentarla.</p>
+                    <label class="check-linea"><input type="checkbox"> Marca y modelo del equipo</label>
+                    <label class="check-linea"><input type="checkbox"> Número de línea y operador</label>
+                    <label class="check-linea"><input type="checkbox"> Productos afectados (tarjetas, banca móvil, Yape)</label>
+                    <label class="check-linea"><input type="checkbox"> Fecha y hora del hecho</label>
+                    <label class="check-linea"><input type="checkbox"> Lugar del hecho</label>
+                    <label class="check-linea"><input type="checkbox"> Códigos de reporte de tus bloqueos</label>
+                    <p class="mensaje-ok" id="estado-check" aria-live="polite">0 de 6 datos listos</p>
+                    <p class="faltan oculto" id="faltan-check"></p>
+                </fieldset>
+
                 <label class="campo-titulo" for="numero-denuncia">Número de denuncia o constancia (opcional)</label>
                 <p class="nota">No ingreses contraseñas ni códigos de verificación.</p>
                 <input class="campo" type="text" id="numero-denuncia" autocomplete="off" placeholder="Ej. 2026-001234">
@@ -256,7 +368,7 @@
                 </div>
             </section>
 
-            <!--  Mis constancias -->
+            
             <section class="panel-ruta vista oculto" id="vista-constancias">
                 <p class="riesgo-texto">Tu respaldo</p>
                 <h1>Mis constancias</h1>
@@ -265,6 +377,31 @@
                 <p class="mensaje-error oculto" id="aviso-pendientes">Aún tienes acciones pendientes. Complétalas cuanto antes.</p>
 
                 <ul class="constancias" id="lista-constancias"></ul>
+
+                
+                <div class="ayuda-inmediata">
+                    <h2 class="subtitulo-form">Movimientos que no reconoces</h2>
+                    <p class="nota">Anota lo que ves en tu propia banca. Resguarda no accede a tu cuenta. Si no viste nada raro, sigue revisando tus cuentas los próximos días.</p>
+                    <form class="formulario" id="form-movimiento" autocomplete="off">
+                        <label for="mov-fecha">Fecha</label>
+                        <input class="campo" type="text" id="mov-fecha" autocomplete="off" placeholder="Ej. 14/11/2026">
+                        <label for="mov-monto">Monto en soles</label>
+                        <input class="campo" type="text" id="mov-monto" inputmode="decimal" autocomplete="off" placeholder="Ej. 150.00">
+                        <label class="check-linea"><input type="checkbox" id="mov-aprox"> No recuerdo el monto exacto (aproximado)</label>
+                        <label for="mov-comercio">Comercio o destino</label>
+                        <input class="campo" type="text" id="mov-comercio" autocomplete="off">
+                        <label for="mov-producto">Producto afectado</label>
+                        <select class="campo" id="mov-producto">
+                            <option>Tarjeta de débito</option>
+                            <option>Tarjeta de crédito</option>
+                            <option>Banca móvil</option>
+                            <option>Yape</option>
+                        </select>
+                        <p class="mensaje-error oculto" id="error-movimiento">Escribe al menos el monto y el comercio o destino.</p>
+                        <button class="btn-borde" type="submit">Añadir movimiento</button>
+                    </form>
+                    <ul class="constancias" id="lista-movimientos" aria-live="polite"></ul>
+                </div>
 
                 <div class="aviso-info aviso-azul">
                     <div>
@@ -286,7 +423,7 @@
         </div>
     </main>
 
-    <!-- Pantalla final  -->
+    
     <main class="contenedor oculto" id="vista-final">
         <section class="panel-ruta final">
             <img src="../assets/icons/icono_escudo.png" alt="" width="47" height="47">
@@ -311,10 +448,14 @@
             <p class="aviso">Resguarda orienta; no reemplaza a las entidades oficiales ni guarda tus credenciales.</p>
             <p class="seguro">Conexión cifrada</p>
         </div>
+        
+        <p class="legal-prestador">El propietario de este equipo facilita este acceso como canal de apoyo y no asume responsabilidad sobre la titularidad de los trámites.</p>
     </footer>
 
     <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.4.1/jquery.min.js"></script>
     <script src="../js/main.js"></script>
     <script src="../js/plan.js"></script>
+    
+    <script src="../js/extras.js"></script>
 </body>
 </html>

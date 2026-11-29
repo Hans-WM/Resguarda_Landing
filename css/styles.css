@@ -805,7 +805,7 @@ button.rojoB,
   font-size: .9rem;
 }
 
-/* Etiquetas de estado */
+
 .estado {
   display: inline-block;
   padding: .2rem .6rem;
@@ -834,7 +834,7 @@ button.rojoB,
   color: #55617A;
 }
 
-/* Las tarjetas de los pasos son botones */
+
 .paso-boton {
   width: 100%;
   font-family: inherit;
@@ -858,7 +858,7 @@ button.rojoB,
   display: block;
 }
 
-/* entidades, formularios y avisos */
+
 .contador {
   font-weight: 500;
   color: #0F2A55;
@@ -962,7 +962,7 @@ button.rojoB,
   margin: 1rem 0;
 }
 
-/* PASO 7: canal del operador y enlaces de localización */
+
 .canal {
   margin: 1rem 0;
   padding: 1.25rem;
@@ -1010,7 +1010,7 @@ button.rojoB,
   color: #55617A;
 }
 
-/* PASO 8: denuncia */
+
 .denuncia-grid {
   display: grid;
   grid-template-columns: 1.4fr 1fr;
@@ -1046,7 +1046,7 @@ button.rojoB,
   color: #FFFFFF;
 }
 
-/* PASO 9: constancias */
+
 .constancias {
   margin: 0;
   padding: 0;
@@ -1076,7 +1076,7 @@ button.rojoB,
   text-align: center;
 }
 
-/*centro de ayuda */
+
 .panel-ancho {
   max-width: none;
   margin: 0 0 1.5rem;
@@ -1110,7 +1110,7 @@ button.rojoB,
   color: #1D4E9E;
 }
 
-/* responsive del recorrido */
+
 @media (max-width: 800px) {
   .plan-grid,
   .denuncia-grid {
@@ -1180,3 +1180,25 @@ button.rojoB,
     padding: .4rem .6rem;
   }
 }
+
+
+.opciones .opcion:nth-of-type(3) { grid-column: 1 / -1; }
+
+
+.checklist { margin: 1rem 0; padding: 1rem 1.25rem; border: 1px solid #E5E9F2; border-radius: .9rem; }
+.checklist legend { padding: 0 .5rem; font-weight: 500; color: #0F2A55; }
+label.check-linea { display: flex; align-items: center; gap: .6rem; min-height: 44px; margin: 0; font-weight: 400; cursor: pointer; }
+label.check-linea input { width: 20px; height: 20px; accent-color: #1D4E9E; }
+.faltan { margin: .5rem 0 0; font-weight: 500; color: #8A5300; }
+
+
+.bloque-resumen { margin-top: 1.25rem; }
+textarea.campo { resize: vertical; }
+
+
+#cuenta-regresiva { font-size: 1.5rem; color: #B72A34; }
+
+.ayuda-inmediata { margin: 1.5rem 0; padding: 1.25rem; background: #F3F6FA; border: 1px solid #E5E9F2; border-radius: .9rem; }
+
+
+.legal-prestador { margin: 0; padding: .5rem 0 1rem; text-align: center; font-size: .85rem; color: #55617A; }

@@ -1,20 +1,19 @@
 
-// Los tres pasos del plan (HU-001) con su tiempo en minutos (HU-025)
+
 var pasos = [
     { nombre: "Tarjetas y billeteras", minutos: 2, estado: "pendiente" },
     { nombre: "Línea móvil", minutos: 3, estado: "pendiente" },
     { nombre: "Denuncia policial", minutos: 4, estado: "pendiente" }
 ];
 
-// Entidades financieras con su canal oficial (HU-013)
-// Verificar los números en la web oficial de cada entidad antes de publicar.
+
 var entidades = [
     { nombre: "BCP", visible: "01 311 9898", telefono: "013119898", estado: "pendiente", hora: "" },
     { nombre: "Interbank", visible: "01 311 9000", telefono: "013119000", estado: "pendiente", hora: "" },
     { nombre: "Yape", visible: "01 939 339 299", telefono: "019393399299", estado: "pendiente", hora: "" }
 ];
 
-// Operadores móviles (HU-012). Verificar los números antes de publicar.
+
 var operadores = {
     claro: { nombre: "Claro", visible: "0800 00123", telefono: "080000123" },
     movistar: { nombre: "Movistar", visible: "104", telefono: "104" },
@@ -25,19 +24,18 @@ var operadores = {
 var lineaBloqueada = false;
 var horaLinea = "";
 var horaDenuncia = "";
-// Tiempo total estimado del recorrido, como en la landing y el prototipo (HU-025)
+
 var minutosTotales = 8;
 
 
 
-// PASO 2: funciones para mostrar pantallas
-// Oculta todas las pantallas del plan y muestra solo una
+
 function mostrarVista(id) {
     $(".vista").addClass("oculto");
     $("#" + id).removeClass("oculto");
 }
 
-// Diálogo de salida (HU-023)
+
 function abrirSalir() {
     $("#modal-salir").removeClass("oculto");
 }
@@ -47,9 +45,9 @@ function cerrarSalir() {
 }
 
 
-// PASO 3: abrir y cerrar pasos del plan (HU-001)
 
-// Abre un paso y lo marca "En curso" si aún no está hecho
+
+
 function abrirPaso(numero) {
     if (pasos[numero - 1].estado !== "hecho") {
         pasos[numero - 1].estado = "en-curso";
@@ -58,7 +56,7 @@ function abrirPaso(numero) {
     mostrarVista("vista-paso" + numero);
 }
 
-// Cuenta las entidades que siguen pendientes
+
 function contarPendientes() {
     var total = 0;
     for (var i = 0; i < entidades.length; i++) {
@@ -69,8 +67,7 @@ function contarPendientes() {
     return total;
 }
 
-// Cierra un paso. El paso 1 solo queda "hecho" si no hay entidades
-// pendientes y el paso 2 solo si se bloqueó la línea.
+
 function terminarPaso(numero) {
     if (numero === 1 && contarPendientes() > 0) {
         pasos[0].estado = "pendiente";
@@ -93,7 +90,7 @@ function terminarPaso(numero) {
     }
 }
 
-// Actualiza la barra de progreso, los estados y el tiempo restante
+
 function actualizarPanel() {
     var hechos = 0;
     var textos = { "pendiente": "Pendiente", "en-curso": "En curso", "hecho": "Hecho" };
@@ -113,11 +110,11 @@ function actualizarPanel() {
 
     $("#texto-progreso").text(hechos + " de 3 pasos completados");
     $("#barra-progreso").css("width", (hechos * 100 / 3) + "%");
-    // Cada paso cerrado descuenta 2 minutos: ~8, ~6, ~4 y ~2 (como en Figma)
+    
     $("#tiempo").text("~" + (minutosTotales - hechos * 2) + " min restantes");
 }
 
-// PASO 4: entidades financieras 
+
 
 function pintarEntidades() {
     var resueltas = 0;
@@ -136,9 +133,7 @@ function pintarEntidades() {
 
         if (e.estado === "pendiente") {
             estado.addClass("pendiente").text("Pendiente");
-            // El enlace tel: abre el marcador sin guardar contactos (HU-027).
-            // Solo la primera entidad pendiente lleva el botón rojo:
-            // una sola acción crítica por pantalla (guía de estilos 4.1.4).
+            
             var llamar = $("<a>").attr("href", "tel:" + e.telefono).text("Llamar");
             if (botonRojoUsado === false) {
                 llamar.addClass("rojoB");
@@ -180,7 +175,7 @@ function marcarEntidad(indice, estado) {
     pintarEntidades();
 }
 
-// PASO 5: línea móvil 
+
 
 function marcarLinea() {
     lineaBloqueada = !lineaBloqueada;
@@ -201,8 +196,6 @@ function marcarLinea() {
 }
 
 
-// PASO 6: constancias (HU-016, HU-039)
-// Se vuelve a dibujar la lista completa cada vez: así no hay duplicados.
 
 
 function agregarConstancia(titulo, detalle, pendiente) {
@@ -223,7 +216,7 @@ function verConstancias() {
 
     $("#lista-constancias").empty();
 
-    // Entidades financieras
+    
     for (var i = 0; i < entidades.length; i++) {
         if (entidades[i].estado === "bloqueada") {
             var texto = entidades[i].hora;
@@ -237,7 +230,7 @@ function verConstancias() {
         }
     }
 
-    // Línea móvil
+    
     var operador = operadores[$("#operador").val()].nombre;
     if (lineaBloqueada) {
         var textoLinea = horaLinea;
@@ -250,7 +243,7 @@ function verConstancias() {
         hayPendientes = true;
     }
 
-    // Denuncia
+    
     if (pasos[2].estado === "hecho") {
         var textoDenuncia = horaDenuncia;
         if (numeroDenuncia !== "") {
@@ -274,10 +267,10 @@ function verConstancias() {
 }
 
 
-// PASO 7: borrar todo al terminar (HU-023)
+
 
 function borrarTodo() {
-    // Vacía los campos de texto y desmarca las casillas
+    
     $("input[type='text']").val("");
     $("input[type='tel']").val("");
     $("input[type='email']").val("");
@@ -286,7 +279,7 @@ function borrarTodo() {
     $("textarea").val("");
     $("input[type='checkbox']").prop("checked", false);
 
-    // Vacía las listas y las variables
+    
     $("#lista-constancias").empty();
     lineaBloqueada = false;
     for (var i = 0; i < pasos.length; i++) {
@@ -297,7 +290,7 @@ function borrarTodo() {
         entidades[k].hora = "";
     }
 
-    // Muestra la pantalla final
+    
     $("#modal-salir").addClass("oculto");
     $("#flujo").addClass("oculto");
     $(".barra-prestado").addClass("oculto");
@@ -306,7 +299,6 @@ function borrarTodo() {
 }
 
 
-// PASO 8: eventos (cuando el árbol DOM está cargado)
 
 
 $(function() {
@@ -314,15 +306,15 @@ $(function() {
     pintarEntidades();
     actualizarPanel();
 
-    // Opción elegida en emergencia.html: llega como #robo o #perdida (HU-010)
+    
     if (window.location.hash === "#perdida") {
         $("#bloque-perdida").removeClass("oculto");
     }
 
-    // Fecha y hora actual como valor inicial del paso 3 
+    
     $("#den-fecha").val(new Date().toLocaleString());
 
-    // Cambio de operador: actualiza nombre, número y enlace (HU-012)
+    
     $("#operador").change(function() {
         var op = operadores[$("#operador").val()];
         $("#nombre-operador").text(op.nombre);
@@ -330,7 +322,7 @@ $(function() {
         $("#llamar-operador").attr("href", "tel:" + op.telefono);
     });
 
-    // Añadir una entidad nueva (HU-013)
+    
     $("#form-entidad").submit(function(event) {
         event.preventDefault();
         var nombre = $("#nueva-nombre").val();
@@ -348,13 +340,12 @@ $(function() {
         pintarEntidades();
     });
 
-    // El formulario de la denuncia no se envía: solo reúne los datos
+    
     $("#form-denuncia").submit(function(event) {
         event.preventDefault();
     });
 
-    // Envío de constancias al correo 
-    //validación HTML5
+    
     $("#form-correo").submit(function(event) {
         event.preventDefault();
         $("#ok-correo").removeClass("oculto");

@@ -552,9 +552,7 @@ a.rojoB:hover { background-color: #9a222b; }
 }
 
 
-/*RECORRIDO DE EMERGENCIA */
 
-/*clases de apoyo para JavaScript */
 .oculto {
   display: none;
 }
@@ -570,7 +568,7 @@ a.rojoB:hover { background-color: #9a222b; }
   color: #55617A;
 }
 
-/* barra de modo prestado */
+
 .barra-prestado {
   display: flex;
   justify-content: center;
@@ -618,7 +616,7 @@ a.rojoB:hover { background-color: #9a222b; }
   color: #17693F;
 }
 
-/* botones secundarios */
+
 button.rojoB,
 .btn_azul,
 .btn-borde,
@@ -677,7 +675,7 @@ button.rojoB,
   margin-top: 1.25rem;
 }
 
-/* (aviso de privacidad y salida) */
+
 .modal {
   position: fixed;
   top: 0;
